@@ -64,7 +64,7 @@ const CSS = `
 
 /* ─── shell ─── */
 .mm-wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
-.mm-sec { padding: 130px 0; position: relative; }
+.mm-sec { padding-block: 130px; position: relative; }
 .mm-panel { background: var(--ground-2); }
 
 .mm-rev { opacity: 0; transform: translateY(24px); transition: opacity 1.05s cubic-bezier(.16,1,.3,1), transform 1.05s cubic-bezier(.16,1,.3,1); }
@@ -154,7 +154,7 @@ const CSS = `
 
 /* ─── commission ─── */
 .mm-steps { display: flex; gap: 0; margin-bottom: 40px; border-top: 1px solid var(--verdant-18); border-bottom: 1px solid var(--verdant-18); }
-.mm-stepbtn { flex: 1; padding: 18px 14px; text-align: left; border-right: 1px solid var(--verdant-18); color: var(--ink-50); transition: background .35s ease, color .35s ease; position: relative; }
+.mm-stepbtn { flex: 1; box-sizing: border-box; padding: 18px 14px; text-align: left; border-right: 1px solid var(--verdant-18); color: var(--ink-50); transition: background .35s ease, color .35s ease; position: relative; }
 .mm-stepbtn:last-child { border-right: none; }
 .mm-stepbtn:hover { color: var(--ink); }
 .mm-stepbtn[data-on="true"] { background: var(--linen); color: var(--ink); }
@@ -163,7 +163,7 @@ const CSS = `
 .mm-stepnav { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-top: 34px; }
 .mm-choice { color: var(--ink-50); }
 @media (max-width: 700px) { .mm-steps { flex-wrap: wrap; } .mm-stepbtn { flex: 1 1 50%; border-bottom: 1px solid var(--verdant-18); } }
-.mm-build { display: grid; grid-template-columns: 1fr 470px; gap: 74px; align-items: start; }
+.mm-build { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 74px; align-items: start; }
 .mm-group { padding: 34px 0; border-bottom: 1px solid var(--verdant-18); }
 .mm-group:first-child { padding-top: 0; }
 .mm-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
@@ -192,7 +192,7 @@ const CSS = `
 
 .mm-tierrow { display: flex; align-items: center; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--verdant-18); }
 .mm-tierrow > label { color: var(--verdant); width: 86px; flex: none; }
-.mm-native { flex: 1; background: transparent; border: none; border-bottom: 1px solid var(--verdant-18); padding: 8px 0; font-size: 15px; font-family: var(--body); }
+.mm-native { flex: 1; min-width: 0; background: transparent; border: none; border-bottom: 1px solid var(--verdant-18); padding: 8px 0; font-size: 15px; font-family: var(--body); }
 
 .mm-swatches { display: flex; gap: 15px; flex-wrap: wrap; }
 .mm-sw { width: 46px; height: 46px; border-radius: 50%; position: relative; transition: transform .45s cubic-bezier(.16,1,.3,1); }
@@ -267,7 +267,7 @@ const CSS = `
 
 /* ─── responsive ─── */
 @media (max-width: 1080px) {
-  .mm-hero-grid, .mm-build, .mm-coll, .mm-coll[data-flip="true"] { grid-template-columns: 1fr; gap: 46px; }
+  .mm-hero-grid, .mm-build, .mm-coll, .mm-coll[data-flip="true"] { grid-template-columns: minmax(0, 1fr); gap: 46px; }
   .mm-coll[data-flip="true"] .mm-coll-art { order: 0; }
   .mm-dossier { position: static; }
   .mm-band { grid-template-columns: 1fr 1fr; }
@@ -281,7 +281,10 @@ const CSS = `
   .mm-wrap { padding: 0 22px; }
   .mm-nav-in { padding: 0 22px; height: 104px; gap: 0; }
   .mm-nav .mm-mark { padding: 5px 22px 6px; }
-  .mm-sec { padding: 88px 0; }
+  .mm-sec { padding-block: 88px; }
+  .mm-tierrow { gap: 12px; }
+  .mm-tierrow > label { width: 48px; }
+  .mm-native { font-size: 14px; }
   .mm-links { display: none; }
   .mm-burger { display: block; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); }
   .mm-links[data-open="true"] { display: flex; position: fixed; inset: 104px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 24px; background: var(--ground); box-shadow: 0 20px 40px -30px rgba(61,43,51,.5); padding: 32px 22px 38px; }
@@ -289,6 +292,9 @@ const CSS = `
   .mm-hero { padding-top: 118px; }
   .mm-piece { border-right: none; flex: 1 1 100%; border-bottom: 1px solid var(--verdant-18); }
   .mm-foot-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .mm-tierrow > label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mm *, .mm *::before, .mm *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
