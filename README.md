@@ -83,21 +83,6 @@ The CSS variables at the top of the `.mm` block:
 
 ---
 
-## Putting it on GitHub
-
-```bash
-git init
-git add .
-git commit -m "Butter & Bloom site"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/butter-and-bloom.git
-git push -u origin main
-```
-
-Create the empty repo on github.com first (no README, no .gitignore — this project has both).
-
----
-
 ## Putting it live
 
 **Vercel** is the easiest and free for this:
